@@ -167,7 +167,9 @@ Each pull request gets its docs deployed to Netlify at a stable alias, `https://
 It needs two repository secrets (**Settings → Secrets and variables → Actions**):
 
 1. `NETLIFY_AUTH_TOKEN`: a personal access token from Netlify's **User settings → Applications**.
-2. `NETLIFY_SITE_ID`: create an empty site for previews (`npx netlify-cli sites:create`, or **Add new site → Deploy manually**), then copy its **Site ID** from **Site configuration**.
+2. `NETLIFY_SITE_ID`: create an app for previews by dragging `apps/docs/dist` onto [app.netlify.com/drop](https://app.netlify.com/drop), then copy its full **App ID** from **About this app**. (Netlify's older UI calls this the Site ID.)
+
+Set them with `gh secret set NETLIFY_AUTH_TOKEN` and `gh secret set NETLIFY_SITE_ID`; each prompts for the value. In the Netlify app's visibility settings, make **Deploy Preview visibility** public, or preview links will ask visitors to log in.
 
 Without them, the preview job skips the deploy and its comment links the built site as a downloadable `docs-site` artifact instead. Secrets aren't available to pull requests from forks, so those fall back the same way.
 
