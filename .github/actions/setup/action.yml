@@ -1,0 +1,36 @@
+# Composite action: the setup every job in this repo repeats, written once.
+#
+#   - uses: actions/checkout@v4          # must come first so this file exists on the runner
+#   - uses: ./.github/actions/setup
+#
+# Node comes from .nvmrc so CI and local dev never drift. setup-node's npm cache stores
+# ~/.npm keyed on package-lock.json: a lockfile change busts it, anything else is a hit.
+name: Setup
+description: Install Node from .nvmrc, restore the npm cache, install dependencies, build the tokens.
+
+inputs:
+  build-tokens:
+    description: Build @tessera-design/tokens. Everything else imports its generated CSS and JS.
+    default: 'true'
+  registry-url:
+    description: npm registry to authenticate against (only the release job publishes).
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+        registry-url: ${{ inputs.registry-url }}
+
+    # `npm ci` installs exactly what package-lock.json says and fails if it is out of date.
+    - name: Install dependencies
+      shell: bash
+      run: npm ci --no-audit --no-fund
+
+    - name: Build tokens
+      if: inputs.build-tokens == 'true'
+      shell: bash
+      run: npm run build -w @tessera-design/tokens
