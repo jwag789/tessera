@@ -19,11 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: ./.github/actions/setup
         with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
+          build-tokens: 'false' # build:packages builds them
       - run: npm run build:packages
       - run: npm run build -w @tessera-design/docs
         env:
