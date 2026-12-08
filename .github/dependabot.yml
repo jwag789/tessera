@@ -1,0 +1,11 @@
+# Keeps the SHA-pinned actions in .github/ current. Dependabot reads the version comment
+# after each pin and opens a PR that bumps both the SHA and the comment.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    # "/" covers .github/workflows; composite actions need their own directory listed.
+    directories:
+      - /
+      - /.github/actions/setup
+    schedule:
+      interval: weekly
