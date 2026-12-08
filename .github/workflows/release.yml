@@ -23,7 +23,7 @@ jobs:
     env:
       HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: ./.github/actions/setup
         with:
           build-tokens: 'false' # the test and release scripts build them
@@ -33,7 +33,7 @@ jobs:
         run: npm run typecheck && npm test
       - name: Version PR or publish
         if: env.HAS_NPM_TOKEN == 'true'
-        uses: changesets/action@v1
+        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
         with:
           version: npx changeset version
           publish: npm run release
