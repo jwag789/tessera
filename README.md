@@ -1,6 +1,6 @@
 # Tessera
 
-**A tile-built design system and React component library, and Folio, a real app built on it.**
+**A tile-built design system and React component library, and Folio - a real app built on it.**
 
 [**Docs**](https://jwag789.github.io/tessera/) · [**Folio demo app**](https://jwag789.github.io/tessera/folio/) · [**Themes**](https://jwag789.github.io/tessera/#themes) · [Getting started](https://jwag789.github.io/tessera/#start)
 
