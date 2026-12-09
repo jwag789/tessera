@@ -53,7 +53,7 @@ export function Showcase({ componentCount }: { componentCount: number }) {
         <p className="sc-lead">A bold design system for product teams: tokens, type and {componentCount} React components that move like they mean it. Light and dark, accessible by default.</p>
         <div className="sc-ctas">
           <Button variant="tile" size="lg" iconRight={<Icon name="arrow" />} onClick={() => (location.hash = 'start')}>
-            Start building
+            Start building now!
           </Button>
           <Button variant="ghost" size="lg" onClick={() => (location.hash = 'c-Button')}>
             Browse components
