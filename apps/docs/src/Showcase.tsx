@@ -46,9 +46,9 @@ export function Showcase({ componentCount }: { componentCount: number }) {
           Tessera 0.1 · {componentCount} components
         </Badge>
         <h1 className="sc-h">
-          <Words text="Build in tiles." start={100} />
+          <Words text="Build in tiles!!!" start={100} />
           <br />
-          <Words text="Ship the whole picture." start={330} />
+          <Words text="Ship the whole picture!!!" start={330} />
         </h1>
         <p className="sc-lead">A bold design system for product teams: tokens, type and {componentCount} React components that move like they mean it. Light and dark, accessible by default.</p>
         <div className="sc-ctas">
